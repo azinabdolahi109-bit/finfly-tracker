@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinFly Tracker | Live Finland Flight Tracker</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+  </head>
+  <body>
+    <div class="app-container">
+      <header class="glass-header">
+        <h1>✈ FinFly Tracker</h1>
+        <div class="status-indicator">
+          <span class="pulsing-dot"></span>
+          <span id="flight-count">Loading flights...</span>
+        </div>
+      </header>
+      <main>
+        <div id="map"></div>
+        
+        <!-- Left Dashboard: Flight List -->
+        <aside class="glass-panel left-panel" id="left-panel">
+          <h2>🛫 Active Flights</h2>
+          <div class="controls">
+            <button id="refresh-btn" class="glass-btn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.3"/>
+              </svg>
+              Refresh Radar
+            </button>
+          </div>
+          <ul id="flight-list" class="flight-list">
+            <!-- Flights populate here -->
+            <li class="empty-state">Searching skies...</li>
+          </ul>
+        </aside>
+
+        <!-- Right Dashboard: Contextual Data -->
+        <aside class="glass-panel right-panel" id="right-panel">
+          
+          <!-- Default View: Global Statistics -->
+          <div id="default-stats-view">
+            <h2>📊 Live Statistics</h2>
+            <div class="stats-grid">
+              <div class="stat-card">
+                <span class="stat-value" id="total-count">0</span>
+                <span class="stat-label">Total in Air</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-value" id="avg-altitude">0m</span>
+                <span class="stat-label">Avg Altitude</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-value" id="avg-speed">0km/h</span>
+                <span class="stat-label">Avg Speed</span>
+              </div>
+            </div>
+            <div class="top-origins">
+              <h3>Top Origins</h3>
+              <ul id="origin-list" class="origin-list">
+                <li class="empty-state">No data</li>
+              </ul>
+            </div>
+          </div>
+          
+          <!-- Selected Plane View: Drilldown Details -->
+          <div id="plane-details-view" style="display: none;">
+            <h2>✈️ Flight Report</h2>
+            <div class="plane-hero">
+              <span class="hero-callsign" id="detail-callsign">FIN123</span>
+              <span class="hero-country" id="detail-country">Finland</span>
+            </div>
+            
+            <div id="plane-image-container" class="plane-image-container">
+               <img id="detail-image" src="" alt="Aircraft Photo" />
+               <div id="image-loading" class="image-loading">Loading photo...</div>
+            </div>
+
+            <!-- Interesting History/Story Snippet -->
+            <div class="story-card">
+              <h4>📖 Aviation History</h4>
+              <p id="aviation-story">Loading an interesting fact...</p>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <span class="stat-value" id="detail-altitude">---</span>
+                <span class="stat-label">Altitude</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-value" id="detail-velocity">---</span>
+                <span class="stat-label">Velocity</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-value" id="detail-heading">---</span>
+                <span class="stat-label">Heading</span>
+              </div>
+            </div>
+            <div class="controls" style="margin-top: auto; padding-top: 20px;">
+              <button id="close-detail-btn" class="glass-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Back to Statistics
+              </button>
+            </div>
+          </div>
+
+        </aside>
+
+        <!-- Live Clouds Overlay Toggle -->
+        <div class="map-toggles">
+          <label class="toggle-switch">
+            <input type="checkbox" id="clouds-toggle">
+            <span class="slider"></span>
+          </label>
+          <span>Live Clouds</span>
+        </div>
+
+      </main>
+    </div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
